@@ -1,0 +1,658 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>해오름요양원 · 의정부 노인요양공동생활가정</title>
+  <style>
+    :root {
+      --bg: #FAF7F2;
+      --surface: #FFFFFF;
+      --surface-soft: #F3EDE2;
+      --accent: #D96B27;
+      --accent-dark: #B95315;
+      --accent-soft: #FDF0E6;
+      --sage: #EEF4EE;
+      --sage-text: #2F5D3A;
+      --text: #1F2933;
+      --text-muted: #5A6570;
+      --border: #E8DFD1;
+      --shadow: 0 8px 24px rgba(45, 34, 20, 0.06);
+      --radius: 18px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: "Pretendard", -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      padding-bottom: calc(32px + env(safe-area-inset-bottom));
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    img {
+      display: block;
+      max-width: 100%;
+    }
+
+    .container {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 0 18px;
+    }
+
+    /* Header */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(250, 247, 242, 0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 18px;
+      max-width: 1040px;
+      margin: 0 auto;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .brand img {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      object-fit: cover;
+      border: 1px solid var(--border);
+      flex-shrink: 0;
+    }
+
+    .brand-title {
+      font-family: "Hahmlet", serif;
+      font-size: 17px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      line-height: 1.2;
+    }
+
+    .brand-sub {
+      font-size: 11px;
+      color: var(--text-muted);
+    }
+
+    .nav-links {
+      display: none;
+      gap: 20px;
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--text-muted);
+    }
+
+    .nav-links a:hover {
+      color: var(--accent);
+    }
+
+    .header-cta {
+      background: var(--accent);
+      color: #fff;
+      font-size: 13px;
+      font-weight: 600;
+      padding: 8px 14px;
+      border-radius: 999px;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    /* Hero */
+    .hero {
+      padding: 28px 0 24px;
+    }
+
+    .hero-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      display: grid;
+      grid-template-columns: 1fr;
+    }
+
+    .hero-content {
+      padding: 28px 22px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 16px;
+    }
+
+    .badge-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 5px 11px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent-dark);
+    }
+
+    .badge.sage {
+      background: var(--sage);
+      color: var(--sage-text);
+    }
+
+    .hero h1 {
+      font-family: "Hahmlet", serif;
+      font-size: 26px;
+      line-height: 1.35;
+      letter-spacing: -0.02em;
+      color: var(--text);
+    }
+
+    .hero p {
+      font-size: 15px;
+      color: var(--text-muted);
+      max-width: 52ch;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 4px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      font-size: 14px;
+      font-weight: 600;
+      padding: 12px 18px;
+      border-radius: 12px;
+      transition: transform 0.15s ease;
+    }
+
+    .btn:active {
+      transform: scale(0.98);
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #fff;
+    }
+
+    .btn-secondary {
+      background: var(--surface-soft);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+
+    .hero-visual {
+      background: var(--surface-soft);
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .hero-visual img.banner-img {
+      width: 100%;
+      border-radius: 14px;
+      object-fit: cover;
+      border: 1px solid var(--border);
+    }
+
+    /* Section */
+    section {
+      padding: 24px 0;
+    }
+
+    .section-head {
+      margin-bottom: 16px;
+    }
+
+    .section-kicker {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--accent);
+      letter-spacing: 0.04em;
+      margin-bottom: 4px;
+    }
+
+    .section-title {
+      font-family: "Hahmlet", serif;
+      font-size: 22px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+
+    .section-desc {
+      font-size: 14px;
+      color: var(--text-muted);
+      margin-top: 4px;
+    }
+
+    /* Feature Grid */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      box-shadow: var(--shadow);
+    }
+
+    .feature-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      background: var(--accent-soft);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 20px;
+      margin-bottom: 12px;
+    }
+
+    .card h3 {
+      font-size: 16px;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    .card p {
+      font-size: 14px;
+      color: var(--text-muted);
+    }
+
+    /* Gallery */
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    .gallery-item {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: var(--shadow);
+    }
+
+    .gallery-item img {
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      object-fit: cover;
+    }
+
+    .gallery-caption {
+      padding: 10px 12px;
+    }
+
+    .gallery-caption strong {
+      display: block;
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .gallery-caption span {
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    /* Facilities */
+    .info-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-top: 10px;
+      font-size: 14px;
+    }
+
+    .info-list li {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      padding-bottom: 8px;
+      border-bottom: 1px dashed var(--border);
+    }
+
+    .info-list li:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+
+    .info-label {
+      color: var(--text-muted);
+      flex-shrink: 0;
+    }
+
+    .info-val {
+      font-weight: 600;
+      text-align: right;
+    }
+
+    /* Contact & Visit */
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-top: 14px;
+    }
+
+    .tel-box {
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .tel-box span {
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    .tel-box strong {
+      font-size: 15px;
+      color: var(--accent-dark);
+    }
+
+    .notice-box {
+      background: var(--sage);
+      border-radius: 14px;
+      padding: 14px 16px;
+      font-size: 13.5px;
+      color: var(--sage-text);
+      margin-top: 14px;
+    }
+
+    /* Footer */
+    footer {
+      margin-top: 24px;
+      padding-top: 20px;
+      border-top: 1px solid var(--border);
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 12.5px;
+    }
+
+    footer img.footer-logo {
+      height: 36px;
+      margin: 0 auto 10px;
+      border-radius: 8px;
+    }
+
+    @media (min-width: 720px) {
+      .nav-links {
+        display: flex;
+      }
+
+      .hero-card {
+        grid-template-columns: 1.15fr 0.85fr;
+      }
+
+      .hero-content {
+        padding: 36px 32px;
+      }
+
+      .hero h1 {
+        font-size: 32px;
+      }
+
+      .grid-2 {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .gallery-grid {
+        grid-template-columns: repeat(4, 1fr);
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="#top" class="brand">
+        <img src="images/symbol.jpg" alt="해오름요양원 심볼" />
+        <div>
+          <div class="brand-title">해오름요양원</div>
+          <div class="brand-sub">의정부 노인요양공동생활가정</div>
+        </div>
+      </a>
+      <nav class="nav-links">
+        <a href="#care">돌봄 철학</a>
+        <a href="#gallery">일상·프로그램</a>
+        <a href="#facility">1·2관 안내</a>
+        <a href="#visit">입소·오시는 길</a>
+      </nav>
+      <a href="tel:010-3364-3846" class="header-cta">입소 상담</a>
+    </div>
+  </header>
+
+  <main id="top" class="container">
+    <!-- Hero -->
+    <section class="hero">
+      <div class="hero-card">
+        <div class="hero-content">
+          <div class="badge-row">
+            <span class="badge">장기요양기관 지정</span>
+            <span class="badge sage">1관(3층) · 2관(2층) 운영</span>
+          </div>
+          <h1>어르신의 매일이<br />집처럼 편안하고 빛나는 곳</h1>
+          <p>
+            경기도 의정부시 금오동에 자리한 <strong>해오름요양원</strong>은 소규모 노인요양공동생활가정으로,
+            어르신 한 분 한 분의 리듬과 마음을 가까이에서 세심하게 살핍니다.
+          </p>
+          <div class="hero-actions">
+            <a href="tel:010-3364-3846" class="btn btn-primary">📞 원장님 직통 상담</a>
+            <a href="https://blog.naver.com/ssunihome" target="_blank" rel="noopener" class="btn btn-secondary">📝 네이버 블로그 소식</a>
+          </div>
+        </div>
+        <div class="hero-visual">
+          <img src="images/banner.jpg" alt="해오름요양원 안내 배너" class="banner-img" />
+        </div>
+      </div>
+    </section>
+
+    <!-- Care -->
+    <section id="care">
+      <div class="section-head">
+        <div class="section-kicker">OUR CARE</div>
+        <h2 class="section-title">해오름요양원만의 따뜻한 돌봄</h2>
+        <p class="section-desc">큰 시설의 낯섦 대신, 가정처럼 정겹고 안전한 일상을 지킵니다.</p>
+      </div>
+      <div class="grid-2">
+        <div class="card">
+          <div class="feature-icon">🏡</div>
+          <h3>가정 같은 공동생활가정</h3>
+          <p>소규모 정원으로 운영되어 종사자와 어르신이 가족처럼 가까이 지내며, 개인별 생활 습관과 컨디션을 세심히 살핍니다.</p>
+        </div>
+        <div class="card">
+          <div class="feature-icon">🩺</div>
+          <h3>건강 관리와 가정간호 연계</h3>
+          <p>매일 혈압·컨디션 체크와 투약 관리는 물론, 필요 시 가정간호(영양수액 등) 연계로 어르신의 기력을 꼼꼼히 챙깁니다.</p>
+        </div>
+        <div class="card">
+          <div class="feature-icon">🎨</div>
+          <h3>즐거운 여가·미술 프로그램</h3>
+          <p>만다라 색칠, 만들기, 절기 행사, 이발·미용 등 손과 마음이 함께 움직이는 다채로운 프로그램을 꾸준히 진행합니다.</p>
+        </div>
+        <div class="card">
+          <div class="feature-icon">🍲</div>
+          <h3>정성 가득한 식사와 특식</h3>
+          <p>어르신 기호와 소화 상태에 맞춘 균형 잡힌 식단과 계절별 김장·보쌈 등 따뜻한 특식을 정성껏 준비합니다.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Gallery -->
+    <section id="gallery">
+      <div class="section-head">
+        <div class="section-kicker">DAILY LIFE</div>
+        <h2 class="section-title">해오름의 따뜻한 일상</h2>
+        <p class="section-desc">어르신들의 소중한 하루와 활동 모습을 블로그에서도 꾸준히 공유하고 있습니다.</p>
+      </div>
+      <div class="gallery-grid">
+        <div class="gallery-item">
+          <img src="images/prog.jpg" alt="만들기 미술 프로그램" />
+          <div class="gallery-caption">
+            <strong>만들기·미술 프로그램</strong>
+            <span>알록달록 만다라 색칠</span>
+          </div>
+        </div>
+        <div class="gallery-item">
+          <img src="images/care.jpg" alt="건강 관리 및 가정간호" />
+          <div class="gallery-caption">
+            <strong>건강·영양 케어</strong>
+            <span>편안한 가정간호 처치</span>
+          </div>
+        </div>
+        <div class="gallery-item">
+          <img src="images/kimjang.jpg" alt="겨울맞이 김장 행사" />
+          <div class="gallery-caption">
+            <strong>계절 행사 · 김장</strong>
+            <span>따뜻한 겨울 먹거리 준비</span>
+          </div>
+        </div>
+        <div class="gallery-item">
+          <img src="images/hair.jpg" alt="이발 미용 시간" />
+          <div class="gallery-caption">
+            <strong>이발·미용 관리</strong>
+            <span>단정하고 상쾌한 하루</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Facility -->
+    <section id="facility">
+      <div class="section-head">
+        <div class="section-kicker">FACILITIES</div>
+        <h2 class="section-title">1관 · 2관 기관 안내</h2>
+        <p class="section-desc">의정부시 금오로 121-7 진빌딩 2층과 3층에서 1·2관을 함께 운영하고 있습니다.</p>
+      </div>
+      <div class="grid-2">
+        <div class="card">
+          <h3>해오름요양원 1관 (3층)</h3>
+          <ul class="info-list">
+            <li><span class="info-label">급여 종류</span><span class="info-val">노인요양공동생활가정</span></li>
+            <li><span class="info-label">장기요양기관기호</span><span class="info-val">1-41150-00961</span></li>
+            <li><span class="info-label">고유번호</span><span class="info-val">418-80-28875</span></li>
+            <li><span class="info-label">대표 전화</span><span class="info-val"><a href="tel:031-821-8800">031-821-8800</a></span></li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>해오름요양원 2관 (2층)</h3>
+          <ul class="info-list">
+            <li><span class="info-label">급여 종류</span><span class="info-val">노인요양공동생활가정</span></li>
+            <li><span class="info-label">장기요양기관기호</span><span class="info-val">1-41150-00962</span></li>
+            <li><span class="info-label">고유번호</span><span class="info-val">210-80-21337</span></li>
+            <li><span class="info-label">대표 전화</span><span class="info-val"><a href="tel:031-821-8820">031-821-8820</a></span></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Visit & Contact -->
+    <section id="visit">
+      <div class="section-head">
+        <div class="section-kicker">CONTACT & LOCATION</div>
+        <h2 class="section-title">입소 상담 · 면회 · 오시는 길</h2>
+      </div>
+      <div class="grid-2">
+        <div class="card">
+          <h3>입소 · 면회 상담 연락처</h3>
+          <p>장기요양등급 안내부터 입소 절차, 면회 예약까지 편하게 연락해 주세요.</p>
+          <div class="contact-grid">
+            <a href="tel:010-3364-3846" class="tel-box">
+              <span>노영은 원장</span>
+              <strong>010-3364-3846</strong>
+            </a>
+            <a href="tel:010-5312-3846" class="tel-box">
+              <span>시설장님</span>
+              <strong>010-5312-3846</strong>
+            </a>
+            <a href="tel:031-821-8800" class="tel-box">
+              <span>1관 (3층)</span>
+              <strong>031-821-8800</strong>
+            </a>
+            <a href="tel:031-821-8820" class="tel-box">
+              <span>2관 (2층)</span>
+              <strong>031-821-8820</strong>
+            </a>
+          </div>
+          <div class="notice-box">
+            <strong>면회 안내</strong> · 어르신 안전과 원활한 돌봄을 위해 방문 전 사전 연락을 부탁드리며, 도착 시 입구 차임벨을 눌러 주세요.
+          </div>
+        </div>
+        <div class="card">
+          <h3>오시는 길</h3>
+          <ul class="info-list">
+            <li><span class="info-label">주소</span><span class="info-val">경기도 의정부시 금오로 121-7<br />진빌딩 2층(2관) · 3층(1관)</span></li>
+            <li><span class="info-label">팩스</span><span class="info-val">031-821-9933</span></li>
+            <li><span class="info-label">이메일</span><span class="info-val">ssunihome@naver.com</span></li>
+          </ul>
+          <div class="hero-actions" style="margin-top: 16px;">
+            <a href="https://map.naver.com/p/search/%EA%B2%BD%EA%B8%B0%EB%8F%84%20%EC%9D%98%EC%A0%95%EB%B6%80%EC%8B%9C%20%EA%B8%88%EC%98%A4%EB%A1%9C%20121-7" target="_blank" rel="noopener" class="btn btn-primary" style="width: 100%;">📍 네이버 지도에서 위치 보기</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <img src="images/logo.jpg" alt="해오름요양원 로고" class="footer-logo" />
+      <p><strong>해오름요양원 노인요양공동생활가정 (1관 · 2관)</strong> · 대표자 노영은</p>
+      <p>경기도 의정부시 금오로 121-7 진빌딩 2층·3층 | 팩스 031-821-9933</p>
+    </footer>
+  </main>
+
+</body>
+</html>
